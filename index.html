@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>RedlinePC - Gyors. Tiszta. Stabil.</title>
+    <meta
+      name="description"
+      content="Asztali PC tisztítás, Arctic MX-6 újrapasztázás, hardverbővítés, Windows telepítés és egyedi gépépítés Hódmezővásárhelyen és kiszállással."
+    />
+    <meta property="og:title" content="RedlinePC - Gyors. Tiszta. Stabil." />
+    <meta
+      property="og:description"
+      content="Asztali PC tisztítás, újrapasztázás, hardverbővítés és egyedi gépépítés Hódmezővásárhelyen."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('redlinepc_theme') === 'dark' ? 'dark' : 'light';
+          var l = localStorage.getItem('redlinepc_lang') === 'en' ? 'en' : 'hu';
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'dark') document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('lang', l);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

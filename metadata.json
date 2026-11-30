@@ -1,0 +1,6 @@
+{
+  "name": "RedlinePC",
+  "description": "Desktop PC cleaning, CPU repasting, hardware upgrades, and custom builds by appointment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

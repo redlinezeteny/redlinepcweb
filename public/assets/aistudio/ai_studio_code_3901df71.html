@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>RedlinePC - Fast. Clean. Stable.</title>
+  <meta name="description" content="Desktop PC cleaning, CPU repasting, hardware upgrades, and custom builds by appointment." />
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js"></script>
+</head>
+<body>
+  <!-- Startup Animation Curtain -->
+  <div class="intro-curtain" id="intro-curtain" aria-hidden="true">
+    <div class="intro-inner">
+      <div class="intro-badge">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <rect x="4" y="6" width="24" height="16" rx="2.5" stroke="#FFFFFF" stroke-width="2.4"/>
+          <line x1="4" y1="18.5" x2="28" y2="18.5" stroke="#FFFFFF" stroke-width="1.8"/>
+          <circle cx="24" cy="20.2" r="1" fill="#FFFFFF"/>
+          <line x1="16" y1="22" x2="16" y2="26" stroke="#FFFFFF" stroke-width="2.4"/>
+          <line x1="10" y1="26" x2="22" y2="26" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="intro-word">RedlinePC</div>
+      <div class="intro-line"></div>
+      <div class="intro-sub" id="intro-tagline">Fast. Clean. Stable.</div>
+    </div>
+  </div>
+
+  <a href="#main" class="skip-link" data-i18n="a11y.skip">Skip to content</a>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-row">
+      <a href="#home" class="brand" data-nav="home" aria-label="RedlinePC Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 32 32" fill="none">
+            <rect x="4" y="6" width="24" height="16" rx="2.5" stroke="#FFFFFF" stroke-width="2.6"/>
+            <line x1="16" y1="22" x2="16" y2="26" stroke="#FFFFFF" stroke-width="2.6"/>
+            <line x1="10" y1="26" x2="22" y2="26" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>RedlinePC</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation" data-i18n-aria="a11y.primaryNav">
+        <button class="nav-btn" type="button" data-nav="home" aria-current="page" data-i18n="nav.home">Overview</button>
+        <button class="nav-btn" type="button" data-nav="services" data-i18n="nav.services">Services</button>
+        <button class="nav-btn" type="button" data-nav="work" data-i18n="nav.work">Our Work</button>
+        <button class="nav-btn" type="button" data-nav="contact" data-i18n="nav.contact">Contact</button>
+      </nav>
+
+      <div class="controls">
+        <div class="lang-toggle" role="group" aria-label="Language switcher" data-i18n-aria="a11y.langSwitch">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="hu" aria-pressed="false">HU</button>
+        </div>
+
+        <button type="button" class="icon-btn" id="theme-btn" aria-label="Toggle theme" data-i18n-aria="a11y.themeToggle">
+          <svg id="sun" class="is-hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="drawer" aria-label="Menu" data-i18n-aria="a11y.menuOpen">
+          <svg id="menu-icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg>
+          <svg id="menu-icon-close" class="is-hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="drawer" id="drawer" aria-label="Mobile navigation" data-i18n-aria="a11y.mobileNav">
+      <button class="nav-btn" type="button" data-nav="home" data-i18n="nav.home">Overview</button>
+      <button class="nav-btn" type="button" data-nav="services" data-i18n="nav.services">Services</button>
+      <button class="nav-btn" type="button" data-nav="work" data-i18n="nav.work">Our Work</button>
+      <button class="nav-btn" type="button" data-nav="contact" data-i18n="nav.contact">Contact</button>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- 1. OVERVIEW -->
+    <section class="view active" id="view-home" aria-labelledby="h-home">
+      <div class="container hero">
+        <div>
+          <h1 id="h-home" class="reveal-item reveal-d1" data-i18n="home.title">Fast. Clean. Stable.</h1>
+          <p class="reveal-item reveal-d2" data-i18n="home.sub">
+            Desktop PC cleaning, repasting, upgrades, and custom builds. Handled one machine at a time, by appointment.
+          </p>
+          <div class="hero-actions reveal-item reveal-d3">
+            <button type="button" class="btn-primary" data-nav="contact" data-i18n="home.cta1">Book a service</button>
+            <button type="button" class="text-link" data-nav="services">
+              <span data-i18n="home.cta2">See what we do</span><span aria-hidden="true">›</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dark Studio "Our Work" Sliding Showcase (build-1, build-2, build-3) -->
+        <div class="hero-showcase reveal-item reveal-d4" id="hero-showcase" role="region" aria-roledescription="carousel" aria-label="Our Work showcase" data-i18n-aria="home.carouselAria">
+          <div class="showcase-track" id="showcase-track"></div>
+          <div class="showcase-scrim" aria-hidden="true"></div>
+          <div class="showcase-bar">
+            <button type="button" class="showcase-caption" id="showcase-caption" data-nav="work"></button>
+            <div class="showcase-dots" id="showcase-dots" role="tablist" aria-label="Showcase slides" data-i18n-aria="home.dotsAria"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="facts-band reveal-item reveal-d4">
+        <div class="container facts-row">
+          <div class="fact">
+            <h2 data-i18n="home.f1Title">Desktops only</h2>
+            <p data-i18n="home.f1Desc">Focused strictly on tower PCs. We don't service laptops or open graphics cards.</p>
+          </div>
+          <div class="fact">
+            <h2 data-i18n="home.f2Title">Agreed upfront</h2>
+            <p data-i18n="home.f2Desc">Fair quotes discussed in advance, with in-person drop-off and pickup by schedule.</p>
+          </div>
+          <div class="fact">
+            <h2 data-i18n="home.f3Title">Built to your spec</h2>
+            <p data-i18n="home.f3Desc">Custom configurations assembled around your budget, not off-the-shelf compromises.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SERVICES -->
+    <section class="view" id="view-services" aria-labelledby="h-services">
+      <div class="container">
+        <div class="page-top">
+          <h1 id="h-services" data-i18n="services.title">Services</h1>
+          <p data-i18n="services.sub">Clear pricing agreed before work starts.</p>
+        </div>
+
+        <div class="service-table">
+          <div class="service-row">
+            <h2 data-i18n="services.s1T">PC Cleaning</h2>
+            <p data-i18n="services.s1D">Full dust removal from filters, fan blades, and heatsinks.</p>
+            <button type="button" class="text-link" data-pick="cleaning"><span data-i18n="services.pick">Request</span> <span aria-hidden="true">›</span></button>
+          </div>
+          <div class="service-row">
+            <h2 data-i18n="services.s2T">CPU Repasting</h2>
+            <p data-i18n="services.s2D">Old paste cleaned off and replaced to bring processor temperatures down.</p>
+            <button type="button" class="text-link" data-pick="repaste"><span data-i18n="services.pick">Request</span> <span aria-hidden="true">›</span></button>
+          </div>
+          <div class="service-row">
+            <h2 data-i18n="services.s3T">Hardware Upgrades</h2>
+            <p data-i18n="services.s3D">RAM, SSD, GPU, and power supply installation with tidy cabling.</p>
+            <button type="button" class="text-link" data-pick="upgrade"><span data-i18n="services.pick">Request</span> <span aria-hidden="true">›</span></button>
+          </div>
+          <div class="service-row">
+            <h2 data-i18n="services.s4T">HDD to SSD</h2>
+            <p data-i18n="services.s4D">Replace slow mechanical drives with solid-state storage.</p>
+            <button type="button" class="text-link" data-pick="ssd"><span data-i18n="services.pick">Request</span> <span aria-hidden="true">›</span></button>
+          </div>
+          <div class="service-row">
+            <h2 data-i18n="services.s5T">Windows Reinstall</h2>
+            <p data-i18n="services.s5D">Clean OS installation, drivers, and basic system upkeep.</p>
+            <button type="button" class="text-link" data-pick="windows"><span data-i18n="services.pick">Request</span> <span aria-hidden="true">›</span></button>
+          </div>
+          <div class="service-row">
+            <h2 data-i18n="services.s6T">Custom PC Build</h2>
+            <p data-i18n="services.s6D">Part selection, assembly, cable management, and testing.</p>
+            <button type="button" class="text-link" data-pick="build"><span data-i18n="services.pick">Request</span> <span aria-hidden="true">›</span></button>
+          </div>
+        </div>
+
+        <div class="scope-strip">
+          <div>
+            <h3 data-i18n="services.okH">In-person service</h3>
+            <p data-i18n="services.okP">Drop-off and pickup arranged individually by appointment.</p>
+          </div>
+          <div>
+            <h3 data-i18n="services.noH">Not undertaken</h3>
+            <p data-i18n="services.noP">Laptop repairs and graphics card disassembly or repasting.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OUR WORK -->
+    <section class="view" id="view-work" aria-labelledby="h-work">
+      <div class="container">
+        <div class="page-top">
+          <h1 id="h-work" data-i18n="work.title">Our Work</h1>
+          <p data-i18n="work.sub">Recent custom build and real deep-clean before & after.</p>
+        </div>
+
+        <div class="build-block">
+          <div class="build-media-col">
+            <button type="button" class="photo-btn" id="zoom-btn" aria-label="Enlarge build photo" data-i18n-aria="work.zoomAria">
+              <img
+                id="build-img"
+                src="build-1.jpg"
+                alt="RedlinePC custom build with Noctua NH-D15 chromax.black cooler and ASUS TUF Radeon RX 9070 XT"
+              />
+            </button>
+            <div class="seg" role="tablist" aria-label="Build gallery photos" data-i18n-aria="work.viewTabAria">
+              <button type="button" class="seg-btn" role="tab" aria-selected="true" data-build-view="0" data-i18n="work.vRed">Red Studio</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-build-view="1" data-i18n="work.vClean">Interior</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-build-view="2" data-i18n="work.vParts">Parts</button>
+            </div>
+          </div>
+
+          <div class="build-meta">
+            <h2 data-i18n="work.bTitle">Matte Black Custom Build</h2>
+            <p data-i18n="work.bDesc">Assembled for gaming and heavy daily work with quiet dual-tower cooling and routed cables.</p>
+            <ul class="spec-clean">
+              <li><span data-i18n="work.k1">Cooler</span><strong>Noctua NH-D15 chromax.black</strong></li>
+              <li><span data-i18n="work.k2">Graphics</span><strong>ASUS TUF Radeon RX 9070 XT</strong></li>
+              <li><span data-i18n="work.k3">Board</span><strong>MSI MAG X870E Tomahawk</strong></li>
+              <li><span data-i18n="work.k4">Power</span><strong>Seasonic Focus GX-1000</strong></li>
+            </ul>
+            <button type="button" class="btn-primary" data-pick="build" data-i18n="work.bCta">Order a similar build</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real Before & After Desktop Cleaning Slider (koszosgep & tisztagep) -->
+      <div class="ba-band">
+        <div class="container">
+          <div class="ba-bar-centered">
+            <h2 data-i18n="work.baH">Cleaning: Before & After</h2>
+            <p data-i18n="work.baSub">Drag the slider to compare the desktop before and after deep dust removal.</p>
+          </div>
+
+          <div class="ba-box">
+            <span class="ba-lbl ba-lbl-l" data-i18n="work.before">BEFORE</span>
+            <span class="ba-lbl ba-lbl-r" data-i18n="work.after">AFTER</span>
+            <div class="ba-layer" id="ba-after"></div>
+            <div class="ba-layer ba-before" id="ba-before"></div>
+            <div class="ba-line" id="ba-line"></div>
+            <div class="ba-knob" id="ba-knob" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>
+            </div>
+            <input type="range" min="4" max="96" value="50" class="ba-range" id="ba-range" aria-label="Before and after slider" data-i18n-aria="work.sliderAria" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CONTACT -->
+    <section class="view" id="view-contact" aria-labelledby="h-contact">
+      <div class="container">
+        <div class="page-top">
+          <h1 id="h-contact" data-i18n="contact.title">Contact</h1>
+          <p data-i18n="contact.sub">Send your machine's details or reach us directly on Instagram.</p>
+        </div>
+
+        <div class="contact-layout">
+          <div>
+            <form id="c-form" method="POST" novalidate>
+              <div class="hp-field" aria-hidden="true">
+                <label for="i-gotcha">Leave this field empty</label>
+                <input type="text" id="i-gotcha" name="_gotcha" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="field" id="f-name">
+                <label for="i-name" data-i18n="form.name">Name</label>
+                <input type="text" id="i-name" name="name" autocomplete="name" required minlength="2" maxlength="80" placeholder="Alex Kovacs" data-i18n-ph="form.namePh" aria-describedby="e-name" />
+                <span class="err-msg" id="e-name" aria-live="polite"></span>
+              </div>
+
+              <div class="field" id="f-email">
+                <label for="i-email" data-i18n="form.email">Email</label>
+                <input type="email" id="i-email" name="email" inputmode="email" autocomplete="email" required maxlength="120" placeholder="alex@example.com" data-i18n-ph="form.emailPh" aria-describedby="e-email" />
+                <span class="err-msg" id="e-email" aria-live="polite"></span>
+              </div>
+
+              <div class="field" id="f-service">
+                <label for="i-service" data-i18n="form.service">Service</label>
+                <select id="i-service" name="service" required aria-describedby="e-service">
+                  <option value="" data-i18n="form.opt0">Choose a service…</option>
+                  <option value="cleaning" data-i18n="form.opt1">PC Cleaning</option>
+                  <option value="repaste" data-i18n="form.opt2">CPU Repasting</option>
+                  <option value="upgrade" data-i18n="form.opt3">Hardware Upgrades</option>
+                  <option value="ssd" data-i18n="form.opt4">HDD to SSD</option>
+                  <option value="windows" data-i18n="form.opt5">Windows Reinstall</option>
+                  <option value="build" data-i18n="form.opt6">Custom PC Build</option>
+                </select>
+                <span class="err-msg" id="e-service" aria-live="polite"></span>
+              </div>
+
+              <div class="field" id="f-msg">
+                <label for="i-msg" data-i18n="form.msg">Details</label>
+                <textarea id="i-msg" name="message" rows="4" required minlength="10" maxlength="1500" placeholder="What does your PC need?" data-i18n-ph="form.msgPh" aria-describedby="e-msg"></textarea>
+                <span class="err-msg" id="e-msg" aria-live="polite"></span>
+              </div>
+
+              <div class="form-alert is-hidden" id="c-alert" role="alert"></div>
+
+              <button type="submit" class="btn-primary" id="c-submit" data-i18n="form.send">Send Request</button>
+            </form>
+
+            <div class="confirm-box" id="c-confirm" role="status" aria-live="polite">
+              <h2 class="confirm-title" data-i18n="form.okTitle">Request sent</h2>
+              <p class="confirm-desc" data-i18n="form.okDesc">Thanks for reaching out. We received your message and will reply shortly.</p>
+              <div class="confirm-list" id="c-summary"></div>
+              <button type="button" class="text-link" id="c-reset"><span data-i18n="form.again">Send another message</span> <span aria-hidden="true">›</span></button>
+            </div>
+          </div>
+
+          <aside class="aside-info">
+            <h2 data-i18n="contact.directH">Direct channels</h2>
+            <p data-i18n="contact.directP">Drop-off and pickup are arranged by message. Reach us on:</p>
+            <div class="aside-links">
+              <a class="text-link" href="https://www.instagram.com/redline_pc_hun/" target="_blank" rel="noopener noreferrer">Instagram (@redline_pc_hun) ↗</a>
+              <a class="text-link" href="https://linktr.ee/officialredlinepc" target="_blank" rel="noopener noreferrer" data-i18n="contact.lt">Facebook & HardverApró (Linktree) ↗</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Build photo preview" data-i18n-aria="work.lbAria">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lb-close" aria-label="Close" data-i18n-aria="work.lbClose">✕</button>
+      <div class="lightbox-media" id="lb-media"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-row">
+      <span data-i18n="footer.copy">© 2026 RedlinePC</span>
+      <div class="footer-links">
+        <button type="button" data-nav="home" data-i18n="nav.home">Overview</button>
+        <button type="button" data-nav="services" data-i18n="nav.services">Services</button>
+        <button type="button" data-nav="work" data-i18n="nav.work">Our Work</button>
+        <button type="button" data-nav="contact" data-i18n="nav.contact">Contact</button>
+        <a href="https://www.instagram.com/redline_pc_hun/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://linktr.ee/officialredlinepc" target="_blank" rel="noopener noreferrer">Linktree</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
