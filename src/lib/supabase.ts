@@ -10,7 +10,10 @@ export interface AppointmentRequestInput {
   lang: Lang;
 }
 
-const rawUrl = (import.meta.env.VITE_SUPABASE_URL ?? '').trim();
+const rawUrl = (import.meta.env.VITE_SUPABASE_URL ?? '')
+  .trim()
+  .replace(/\/rest\/v1\/?$/i, '')
+  .replace(/\/+$/, '');
 const rawAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY ?? '').trim();
 
 function isValidHttpsUrl(value: string): boolean {
