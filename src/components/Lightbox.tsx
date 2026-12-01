@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import type { BuildPhoto } from '../types';
@@ -32,7 +33,7 @@ export function Lightbox({ photo, t, onClose }: LightboxProps) {
     };
   }, [photo, onClose]);
 
-  return (
+  const content = (
     <MotionConfig reducedMotion="user">
       <AnimatePresence>
         {photo && (
@@ -59,7 +60,7 @@ export function Lightbox({ photo, t, onClose }: LightboxProps) {
                 onClose();
               }
             }}
-            className="fixed inset-0 z-[300] flex h-dvh items-center justify-center bg-black/90 p-4 pt-[max(16px,env(safe-area-inset-top))] pb-[max(16px,env(safe-area-inset-bottom))] backdrop-blur-xs sm:p-6"
+            className="fixed inset-0 z-[300] flex h-dvh items-center justify-center overscroll-contain bg-black/90 p-4 pt-[max(16px,env(safe-area-inset-top))] pb-[max(16px,env(safe-area-inset-bottom))] backdrop-blur-xs sm:p-6"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.94, y: 8 }}
@@ -92,4 +93,6 @@ export function Lightbox({ photo, t, onClose }: LightboxProps) {
       </AnimatePresence>
     </MotionConfig>
   );
+
+  return typeof document !== 'undefined' ? createPortal(content, document.body) : content;
 }

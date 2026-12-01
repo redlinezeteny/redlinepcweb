@@ -272,7 +272,7 @@ export function WorkView({ t, onOrderBuild, onZoomPhoto }: WorkViewProps) {
                       role="radio"
                       aria-checked={selected}
                       onClick={() => setBudgetId(tier.id)}
-                      className={`font-mono-tech min-h-[44px] cursor-pointer rounded-lg px-1 py-1.5 text-[0.74rem] font-medium whitespace-nowrap transition-all duration-150 active:scale-[0.98] sm:px-2 sm:text-[0.82rem] ${
+                      className={`font-mono-tech min-h-[44px] cursor-pointer rounded-lg px-1 py-1.5 text-[0.7rem] font-medium whitespace-nowrap transition-all duration-150 active:scale-[0.98] min-[375px]:text-[0.76rem] sm:px-2 sm:text-[0.82rem] ${
                         selected
                           ? 'bg-[var(--ink)] text-[var(--bg)]'
                           : 'bg-transparent text-[var(--ink-2)] hover:text-[var(--ink)]'
