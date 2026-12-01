@@ -28,7 +28,12 @@ function isValidHttpsUrl(value: string): boolean {
 let cachedClient: SupabaseClient | null = null;
 
 export function isSupabaseConfigured(): boolean {
-  return isValidHttpsUrl(rawUrl) && rawAnonKey.length >= 20;
+  return (
+    isValidHttpsUrl(rawUrl) &&
+    rawAnonKey.length >= 20 &&
+    !rawAnonKey.startsWith('http') &&
+    !rawAnonKey.startsWith('sb_secret_')
+  );
 }
 
 function getSupabaseClient(): SupabaseClient | null {

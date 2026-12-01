@@ -26,6 +26,9 @@ create table if not exists public.appointment_requests (
 
 alter table public.appointment_requests enable row level security;
 
+grant usage on schema public to anon;
+grant insert on table public.appointment_requests to anon;
+
 drop policy if exists "Allow anonymous appointment submission" on public.appointment_requests;
 
 -- Visitors may only insert new requests; reading, updating, and deleting
