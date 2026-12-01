@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { ALLOWED_SERVICES, CONTACT_CONFIG } from '../data/copy';
-import type { ServiceCode } from '../types';
+import { isSupabaseConfigured, saveAppointmentRequest } from '../lib/supabase';
+import type { Lang, ServiceCode } from '../types';
 import { MagneticButton } from './MagneticButton';
 import { SpotlightHeading } from './SpotlightHeading';
 
 interface ContactViewProps {
+  lang: Lang;
   selectedService: ServiceCode | '';
   prefillText: string;
   prefillNonce: number;
@@ -40,6 +42,7 @@ function cleanInput(str: string, singleLine: boolean): string {
 }
 
 export function ContactView({
+  lang,
   selectedService,
   prefillText,
   prefillNonce,
@@ -175,10 +178,11 @@ export function ContactView({
 
     const w3Key = CONTACT_CONFIG.web3formsKey.trim();
     const customUrl = CONTACT_CONFIG.endpointUrl.trim();
+    const hasSupabase = isSupabaseConfigured();
     const hasWeb3 = w3Key.length >= 10;
     const hasCustom = /^https:\/\/[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(customUrl);
 
-    if (!hasWeb3 && !hasCustom) {
+    if (!hasSupabase && !hasWeb3 && !hasCustom) {
       setAlertKey('err.noEndpoint');
       return;
     }
@@ -194,41 +198,65 @@ export function ContactView({
     const timeoutId = window.setTimeout(() => controller.abort(), 10000);
 
     try {
-      const targetUrl = hasWeb3 ? 'https://api.web3forms.com/submit' : customUrl;
-      const payload = hasWeb3
-        ? {
-            access_key: w3Key,
-            subject: `[RedlinePC] ${serviceLabel} - ${cleanName}`,
-            from_name: 'RedlinePC Website',
+      const sendEmailFallback = async () => {
+        const targetUrl = hasWeb3 ? 'https://api.web3forms.com/submit' : customUrl;
+        const payload = hasWeb3
+          ? {
+              access_key: w3Key,
+              subject: `[RedlinePC] ${serviceLabel} - ${cleanName}`,
+              from_name: 'RedlinePC Website',
+              name: cleanName,
+              email: cleanEmail,
+              replyto: cleanEmail,
+              service: `${serviceLabel} (${service})`,
+              message: cleanMsg,
+            }
+          : {
+              name: cleanName,
+              email: cleanEmail,
+              _replyto: cleanEmail,
+              service: `${serviceLabel} (${service})`,
+              message: cleanMsg,
+              _subject: `[RedlinePC] ${serviceLabel} - ${cleanName}`,
+              _gotcha: '',
+            };
+
+        const res = await fetch(targetUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          signal: controller.signal,
+          body: JSON.stringify(payload),
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || (hasWeb3 && !data.success)) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+      };
+
+      if (hasSupabase) {
+        const tasks: Promise<void>[] = [
+          saveAppointmentRequest({
             name: cleanName,
             email: cleanEmail,
-            replyto: cleanEmail,
-            service: `${serviceLabel} (${service})`,
+            serviceCode: service as ServiceCode,
+            serviceLabel,
             message: cleanMsg,
-          }
-        : {
-            name: cleanName,
-            email: cleanEmail,
-            _replyto: cleanEmail,
-            service: `${serviceLabel} (${service})`,
-            message: cleanMsg,
-            _subject: `[RedlinePC] ${serviceLabel} - ${cleanName}`,
-            _gotcha: '',
-          };
-
-      const res = await fetch(targetUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        signal: controller.signal,
-        body: JSON.stringify(payload),
-      });
-
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || (hasWeb3 && !data.success)) {
-        throw new Error(`HTTP ${res.status}`);
+            lang,
+          }),
+        ];
+        if (hasWeb3 || hasCustom) {
+          tasks.push(sendEmailFallback());
+        }
+        const results = await Promise.allSettled(tasks);
+        if (results[0]?.status === 'rejected') {
+          throw results[0].reason;
+        }
+      } else {
+        await sendEmailFallback();
       }
 
       try {

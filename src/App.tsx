@@ -204,6 +204,7 @@ export default function App() {
               )}
               {activeView === 'contact' && (
                 <ContactView
+                  lang={lang}
                   selectedService={selectedService}
                   prefillText={prefillText}
                   prefillNonce={prefillNonce}
