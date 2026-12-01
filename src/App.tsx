@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { Analytics } from '@vercel/analytics/react';
 import { ContactView } from './components/ContactView';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -223,6 +224,7 @@ export default function App() {
       />
 
       <Footer t={t} onNavigate={handleNavigate} />
+      <Analytics />
     </div>
   );
 }
