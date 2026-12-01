@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { ALLOWED_SERVICES, CONTACT_CONFIG } from '../data/copy';
 import type { ServiceCode } from '../types';
+import { MagneticButton } from './MagneticButton';
+import { SpotlightHeading } from './SpotlightHeading';
 
 interface ContactViewProps {
   selectedService: ServiceCode | '';
@@ -266,20 +269,20 @@ export function ContactView({
     'w-full min-h-[46px] rounded-[10px] border bg-[var(--bg)] px-3.5 py-3 text-base text-[var(--ink)] transition-colors duration-150 focus:outline-none';
 
   return (
-    <section aria-labelledby="h-contact" className="mx-auto max-w-[960px] px-5 sm:px-6">
-      <div className="pt-10 pb-8 md:pt-16 md:pb-10">
-        <h1
+    <section aria-labelledby="h-contact" className="mx-auto max-w-[960px] px-4 sm:px-6">
+      <div className="pt-7 pb-6 md:pt-16 md:pb-10">
+        <SpotlightHeading
+          as="h1"
           id="h-contact"
-          className="mb-2.5 text-[clamp(2.1rem,5vw,3.15rem)] font-bold tracking-[-0.035em] text-balance text-[var(--ink)]"
-        >
-          {t('contact.title')}
-        </h1>
-        <p className="max-w-[520px] text-base text-[var(--ink-2)] sm:text-[1.08rem]">
+          text={t('contact.title')}
+          className="mb-2.5 text-[clamp(2rem,8vw,3.15rem)] font-bold tracking-[-0.035em] text-balance text-[var(--ink)]"
+        />
+        <p className="max-w-[520px] text-[0.98rem] text-[var(--ink-2)] sm:text-[1.08rem]">
           {t('contact.sub')}
         </p>
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-10 pb-16 md:grid-cols-[1.2fr_0.8fr] md:gap-14 md:pb-20">
+      <div className="grid grid-cols-1 items-start gap-8 pb-12 md:grid-cols-[1.2fr_0.8fr] md:gap-14 md:pb-20">
         <div>
           {summary ? (
             <div
@@ -310,10 +313,15 @@ export function ContactView({
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 bg-transparent px-0.5 py-2 text-[0.95rem] font-medium text-[var(--accent-ink)] underline-offset-4 hover:underline"
+                className="group inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 bg-transparent px-0.5 py-2 text-[0.95rem] font-medium text-[var(--accent-ink)] underline-offset-4 hover:underline"
               >
                 <span>{t('form.again')}</span>
-                <span aria-hidden="true">›</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[3px]"
+                >
+                  ›
+                </span>
               </button>
             </div>
           ) : (
@@ -421,33 +429,39 @@ export function ContactView({
                 >
                   {t('form.service')}
                 </label>
-                <select
-                  ref={serviceSelectRef}
-                  id="i-service"
-                  name="service"
-                  required
-                  value={service}
-                  onChange={(e) => {
-                    const val = e.target.value as ServiceCode | '';
-                    setService(val);
-                    onServiceChange(val);
-                    handleFieldUpdate(name, email, val, message);
-                  }}
-                  aria-describedby="e-service"
-                  aria-invalid={Boolean(errors.service)}
-                  className={`${inputBaseClass} ${
-                    errors.service
-                      ? 'border-[var(--err)]'
-                      : 'border-[var(--line-strong)] focus:border-[var(--accent)]'
-                  }`}
-                >
-                  <option value="">{t('form.opt0')}</option>
-                  {serviceOptions.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {t(opt.labelKey)}
-                    </option>
-                  ))}
-                </select>
+                <div className="relative">
+                  <select
+                    ref={serviceSelectRef}
+                    id="i-service"
+                    name="service"
+                    required
+                    value={service}
+                    onChange={(e) => {
+                      const val = e.target.value as ServiceCode | '';
+                      setService(val);
+                      onServiceChange(val);
+                      handleFieldUpdate(name, email, val, message);
+                    }}
+                    aria-describedby="e-service"
+                    aria-invalid={Boolean(errors.service)}
+                    className={`${inputBaseClass} cursor-pointer appearance-none pr-10 ${
+                      errors.service
+                        ? 'border-[var(--err)]'
+                        : 'border-[var(--line-strong)] focus:border-[var(--accent)]'
+                    }`}
+                  >
+                    <option value="">{t('form.opt0')}</option>
+                    {serviceOptions.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {t(opt.labelKey)}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[var(--ink-3)]"
+                  />
+                </div>
                 <span
                   id="e-service"
                   aria-live="polite"
@@ -505,13 +519,13 @@ export function ContactView({
                 </div>
               )}
 
-              <button
+              <MagneticButton
                 type="submit"
                 disabled={isSending}
-                className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-full bg-[var(--accent)] px-6 py-2.5 text-[0.94rem] font-medium whitespace-nowrap text-[var(--on-accent)] transition-all duration-150 hover:bg-[var(--accent-hover)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
+                className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center rounded-full bg-[var(--accent)] px-6 py-2.5 text-[0.95rem] font-medium whitespace-nowrap text-[var(--on-accent)] transition-colors duration-150 hover:bg-[var(--accent-hover)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-65 sm:min-h-[44px] sm:w-auto sm:text-[0.94rem]"
               >
                 {isSending ? t('form.sending') : t('form.send')}
-              </button>
+              </MagneticButton>
             </form>
           )}
         </div>
