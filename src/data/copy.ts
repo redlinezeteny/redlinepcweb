@@ -14,7 +14,8 @@ import type {
 } from '../types';
 
 export const CONTACT_CONFIG = {
-  web3formsKey: '1d3000d4-ee00-4c9b-b761-80251f3d5c0d',
+  notifyEmail: 'zetenybanfi0@gmail.com',
+  web3formsKey: '',
   endpointUrl: '',
 };
 
@@ -621,6 +622,11 @@ export const COPY: Record<Lang, Record<string, string>> = {
     'form.opt.diagnostics': 'Hibaellenőrzés / bevizsgálás (2 000 Ft)',
     'form.msg': 'Részletek',
     'form.msgPh': 'Milyen gépről van szó, milyen hibát tapasztalsz, vagy mire építsünk?',
+    'form.spamLabel': 'Spamvédelem',
+    'form.spamQuestion': 'Mennyi',
+    'form.spamPh': 'Összeg',
+    'form.spamHint': 'Gyors ellenőrzés az automatikus spam ellen.',
+    'form.spamRefresh': 'Új kérdés kérése',
     'form.send': 'Küldés',
     'form.sending': 'Küldés…',
     'form.okTitle': 'Üzenet elküldve',
@@ -631,6 +637,8 @@ export const COPY: Record<Lang, Record<string, string>> = {
     'err.email': 'Érvényes e-mail címet adj meg.',
     'err.service': 'Válassz szolgáltatást.',
     'err.msg': 'Legalább 10 és legfeljebb 1500 karaktert írj.',
+    'err.spamCheck': 'Add meg a helyes összeget a spamvédelemhez.',
+    'err.spamLinks': 'A spamvédelem miatt kérjük, ne adj meg több webcímet az üzenetben.',
     'err.cooldown': 'Kérjük, várj egy percet a következő üzenet előtt.',
     'err.bot': 'A spamvédelem blokkolta a küldést. Töltsd újra az oldalt.',
     'err.noEndpoint':
@@ -957,6 +965,11 @@ export const COPY: Record<Lang, Record<string, string>> = {
     'form.opt.diagnostics': 'Fault check / diagnostics (2,000 Ft)',
     'form.msg': 'Details',
     'form.msgPh': 'Tell us about your PC, issue, or desired build…',
+    'form.spamLabel': 'Spam protection',
+    'form.spamQuestion': 'What is',
+    'form.spamPh': 'Answer',
+    'form.spamHint': 'Quick check to block automated spam.',
+    'form.spamRefresh': 'Get a new question',
     'form.send': 'Send Request',
     'form.sending': 'Sending…',
     'form.okTitle': 'Request sent',
@@ -967,6 +980,8 @@ export const COPY: Record<Lang, Record<string, string>> = {
     'err.email': 'Please enter a valid email address.',
     'err.service': 'Please choose a service.',
     'err.msg': 'Please enter between 10 and 1500 characters.',
+    'err.spamCheck': 'Please enter the correct sum to continue.',
+    'err.spamLinks': 'For spam protection, please avoid including multiple URLs in your message.',
     'err.cooldown': 'Please wait a minute before sending another request.',
     'err.bot': 'Submission blocked by spam protection. Please reload and try again.',
     'err.noEndpoint':

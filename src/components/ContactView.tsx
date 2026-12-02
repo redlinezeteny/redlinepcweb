@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, RefreshCw } from 'lucide-react';
 import { ALLOWED_SERVICES, BUSINESS_HOURS, CONTACT_CONFIG } from '../data/copy';
 import { isSupabaseConfigured, saveAppointmentRequest } from '../lib/supabase';
 import type { Lang, ServiceCode } from '../types';
@@ -20,6 +20,12 @@ interface FieldErrors {
   email?: string;
   service?: string;
   message?: string;
+  spam?: string;
+}
+
+interface MathChallenge {
+  a: number;
+  b: number;
 }
 
 interface SubmittedSummary {
@@ -30,8 +36,15 @@ interface SubmittedSummary {
 }
 
 const COOLDOWN_MS = 60000;
-const MIN_HUMAN_TIME_MS = 2000;
+const MIN_HUMAN_TIME_MS = 2500;
 const LAST_SUBMIT_KEY = 'redlinepc_last_submit';
+
+function createMathChallenge(): MathChallenge {
+  return {
+    a: Math.floor(Math.random() * 8) + 2,
+    b: Math.floor(Math.random() * 8) + 1,
+  };
+}
 
 function cleanInput(str: string, singleLine: boolean): string {
   let cleaned = str.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '');
@@ -54,6 +67,8 @@ export function ContactView({
   const [service, setService] = useState<ServiceCode | ''>(selectedService);
   const [message, setMessage] = useState('');
   const [gotcha, setGotcha] = useState('');
+  const [challenge, setChallenge] = useState<MathChallenge>(() => createMathChallenge());
+  const [spamAnswer, setSpamAnswer] = useState('');
 
   const [triedSubmit, setTriedSubmit] = useState(false);
   const [isSending, setIsSending] = useState(false);
@@ -62,11 +77,13 @@ export function ContactView({
   const [summary, setSummary] = useState<SubmittedSummary | null>(null);
 
   const bootTimeRef = useRef<number>(Date.now());
+  const lastSubmitMemRef = useRef<number>(0);
   const lastAutoPrefillRef = useRef<string>('');
   const nameInputRef = useRef<HTMLInputElement>(null);
   const emailInputRef = useRef<HTMLInputElement>(null);
   const serviceSelectRef = useRef<HTMLSelectElement>(null);
   const msgInputRef = useRef<HTMLTextAreaElement>(null);
+  const spamInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (selectedService) {
@@ -102,7 +119,8 @@ export function ContactView({
     nextName: string,
     nextEmail: string,
     nextService: ServiceCode | '',
-    nextMsg: string
+    nextMsg: string,
+    nextSpamAnswer: string
   ): FieldErrors => {
     const cleanName = cleanInput(nextName, true);
     const cleanEmail = cleanInput(nextEmail, true).toLowerCase();
@@ -116,7 +134,17 @@ export function ContactView({
     if (!nextService || !ALLOWED_SERVICES.includes(nextService)) {
       nextErrs.service = 'err.service';
     }
-    if (cleanMsg.length < 10 || cleanMsg.length > 1500) nextErrs.message = 'err.msg';
+    if (cleanMsg.length < 10 || cleanMsg.length > 1500 || /(.)\1{11,}/.test(cleanMsg)) {
+      nextErrs.message = 'err.msg';
+    } else if ((cleanMsg.match(/https?:\/\/|www\./gi) ?? []).length >= 2) {
+      nextErrs.message = 'err.spamLinks';
+    }
+
+    const parsedSpam = Number.parseInt(nextSpamAnswer.trim(), 10);
+    if (!Number.isFinite(parsedSpam) || parsedSpam !== challenge.a + challenge.b) {
+      nextErrs.spam = 'err.spamCheck';
+    }
+
     return nextErrs;
   };
 
@@ -124,11 +152,21 @@ export function ContactView({
     nextName: string,
     nextEmail: string,
     nextService: ServiceCode | '',
-    nextMsg: string
+    nextMsg: string,
+    nextSpamAnswer: string
   ) => {
     setAlertKey(null);
     if (triedSubmit) {
-      setErrors(computeErrors(nextName, nextEmail, nextService, nextMsg));
+      setErrors(computeErrors(nextName, nextEmail, nextService, nextMsg, nextSpamAnswer));
+    }
+  };
+
+  const handleRefreshChallenge = () => {
+    setChallenge(createMathChallenge());
+    setSpamAnswer('');
+    setAlertKey(null);
+    if (triedSubmit) {
+      setErrors((prev) => ({ ...prev, spam: 'err.spamCheck' }));
     }
   };
 
@@ -139,7 +177,7 @@ export function ContactView({
     setAlertKey(null);
     setTriedSubmit(true);
 
-    const nextErrors = computeErrors(name, email, service, message);
+    const nextErrors = computeErrors(name, email, service, message, spamAnswer);
     setErrors(nextErrors);
 
     if (nextErrors.name) {
@@ -158,31 +196,39 @@ export function ContactView({
       msgInputRef.current?.focus();
       return;
     }
+    if (nextErrors.spam) {
+      spamInputRef.current?.focus();
+      return;
+    }
 
     if (gotcha.trim() !== '' || Date.now() - bootTimeRef.current < MIN_HUMAN_TIME_MS) {
       setAlertKey('err.bot');
       return;
     }
 
-    let lastSubmit = 0;
+    let storedLastSubmit = 0;
     try {
-      lastSubmit = Number(localStorage.getItem(LAST_SUBMIT_KEY) || '0');
+      storedLastSubmit = Number(localStorage.getItem(LAST_SUBMIT_KEY) || '0');
     } catch {
-      lastSubmit = 0;
+      storedLastSubmit = 0;
     }
+    const lastSubmit = Math.max(storedLastSubmit, lastSubmitMemRef.current);
 
     if (lastSubmit && Date.now() - lastSubmit < COOLDOWN_MS) {
       setAlertKey('err.cooldown');
       return;
     }
 
+    const notifyEmail = CONTACT_CONFIG.notifyEmail.trim();
     const w3Key = CONTACT_CONFIG.web3formsKey.trim();
     const customUrl = CONTACT_CONFIG.endpointUrl.trim();
     const hasSupabase = isSupabaseConfigured();
+    const hasFormSubmit = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(notifyEmail);
     const hasWeb3 = w3Key.length >= 10;
     const hasCustom = /^https:\/\/[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(customUrl);
+    const hasEmailDelivery = hasFormSubmit || hasWeb3 || hasCustom;
 
-    if (!hasSupabase && !hasWeb3 && !hasCustom) {
+    if (!hasSupabase && !hasEmailDelivery) {
       setAlertKey('err.noEndpoint');
       return;
     }
@@ -195,10 +241,47 @@ export function ContactView({
 
     setIsSending(true);
     const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 10000);
+    const timeoutId = window.setTimeout(() => controller.abort(), 12000);
 
     try {
-      const sendEmailFallback = async () => {
+      const sendEmailNotification = async () => {
+        if (hasFormSubmit) {
+          const res = await fetch(
+            `https://formsubmit.co/ajax/${encodeURIComponent(notifyEmail)}`,
+            {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+              },
+              signal: controller.signal,
+              body: JSON.stringify({
+                name: cleanName,
+                email: cleanEmail,
+                _replyto: cleanEmail,
+                _subject: `[RedlinePC] ${serviceLabel} - ${cleanName}`,
+                _template: 'table',
+                _honey: gotcha,
+                _captcha: 'false',
+                service: `${serviceLabel} (${service})`,
+                language: lang.toUpperCase(),
+                message: cleanMsg,
+              }),
+            }
+          );
+
+          const data = (await res.json().catch(() => ({}))) as {
+            success?: boolean | string;
+            message?: string;
+          };
+          const okFlag = data.success === true || data.success === 'true';
+          const needsActivation = /activation/i.test(String(data.message ?? ''));
+          if (!res.ok || (!okFlag && !needsActivation)) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+          return;
+        }
+
         const targetUrl = hasWeb3 ? 'https://api.web3forms.com/submit' : customUrl;
         const payload = hasWeb3
           ? {
@@ -210,6 +293,7 @@ export function ContactView({
               replyto: cleanEmail,
               service: `${serviceLabel} (${service})`,
               message: cleanMsg,
+              botcheck: gotcha !== '',
             }
           : {
               name: cleanName,
@@ -218,7 +302,7 @@ export function ContactView({
               service: `${serviceLabel} (${service})`,
               message: cleanMsg,
               _subject: `[RedlinePC] ${serviceLabel} - ${cleanName}`,
-              _gotcha: '',
+              _gotcha: gotcha,
             };
 
         const res = await fetch(targetUrl, {
@@ -231,14 +315,14 @@ export function ContactView({
           body: JSON.stringify(payload),
         });
 
-        const data = await res.json().catch(() => ({}));
+        const data = (await res.json().catch(() => ({}))) as { success?: boolean };
         if (!res.ok || (hasWeb3 && !data.success)) {
           throw new Error(`HTTP ${res.status}`);
         }
       };
 
-      if (hasSupabase) {
-        const tasks: Promise<void>[] = [
+      if (hasSupabase && hasEmailDelivery) {
+        const results = await Promise.allSettled([
           saveAppointmentRequest({
             name: cleanName,
             email: cleanEmail,
@@ -247,20 +331,28 @@ export function ContactView({
             message: cleanMsg,
             lang,
           }),
-        ];
-        if (hasWeb3 || hasCustom) {
-          tasks.push(sendEmailFallback());
+          sendEmailNotification(),
+        ]);
+        if (results[0].status === 'rejected' && results[1].status === 'rejected') {
+          throw results[1].reason ?? results[0].reason;
         }
-        const results = await Promise.allSettled(tasks);
-        if (results[0]?.status === 'rejected') {
-          throw results[0].reason;
-        }
+      } else if (hasSupabase) {
+        await saveAppointmentRequest({
+          name: cleanName,
+          email: cleanEmail,
+          serviceCode: service as ServiceCode,
+          serviceLabel,
+          message: cleanMsg,
+          lang,
+        });
       } else {
-        await sendEmailFallback();
+        await sendEmailNotification();
       }
 
+      const now = Date.now();
+      lastSubmitMemRef.current = now;
       try {
-        localStorage.setItem(LAST_SUBMIT_KEY, String(Date.now()));
+        localStorage.setItem(LAST_SUBMIT_KEY, String(now));
       } catch {
         // Ignore storage errors
       }
@@ -285,6 +377,9 @@ export function ContactView({
     setService('');
     onServiceChange('');
     setMessage('');
+    setSpamAnswer('');
+    setChallenge(createMathChallenge());
+    bootTimeRef.current = Date.now();
     lastAutoPrefillRef.current = '';
     setTriedSubmit(false);
     setErrors({});
@@ -391,7 +486,7 @@ export function ContactView({
                   onChange={(e) => {
                     const val = e.target.value;
                     setName(val);
-                    handleFieldUpdate(val, email, service, message);
+                    handleFieldUpdate(val, email, service, message, spamAnswer);
                   }}
                   aria-describedby="e-name"
                   aria-invalid={Boolean(errors.name)}
@@ -431,7 +526,7 @@ export function ContactView({
                   onChange={(e) => {
                     const val = e.target.value;
                     setEmail(val);
-                    handleFieldUpdate(name, val, service, message);
+                    handleFieldUpdate(name, val, service, message, spamAnswer);
                   }}
                   aria-describedby="e-email"
                   aria-invalid={Boolean(errors.email)}
@@ -468,7 +563,7 @@ export function ContactView({
                       const val = e.target.value as ServiceCode | '';
                       setService(val);
                       onServiceChange(val);
-                      handleFieldUpdate(name, email, val, message);
+                      handleFieldUpdate(name, email, val, message, spamAnswer);
                     }}
                     aria-describedby="e-service"
                     aria-invalid={Boolean(errors.service)}
@@ -519,7 +614,7 @@ export function ContactView({
                   onChange={(e) => {
                     const val = e.target.value;
                     setMessage(val);
-                    handleFieldUpdate(name, email, service, val);
+                    handleFieldUpdate(name, email, service, val, spamAnswer);
                   }}
                   aria-describedby="e-msg"
                   aria-invalid={Boolean(errors.message)}
@@ -535,6 +630,64 @@ export function ContactView({
                   className="mt-1 block min-h-[1.15em] text-[0.82rem] text-[var(--err)]"
                 >
                   {errors.message ? t(errors.message) : ''}
+                </span>
+              </div>
+
+              <div className="mb-5 rounded-xl border border-[var(--line)] bg-[var(--bg-alt)] p-3.5 sm:p-4">
+                <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+                  <label
+                    htmlFor="i-spam"
+                    className="text-[0.86rem] font-medium text-[var(--ink)]"
+                  >
+                    {t('form.spamLabel')}:{' '}
+                    <span className="font-mono-tech font-semibold text-[var(--accent-ink)]">
+                      {t('form.spamQuestion')} {challenge.a} + {challenge.b}?
+                    </span>
+                  </label>
+                  <span className="text-xs text-[var(--ink-3)]">{t('form.spamHint')}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <input
+                    ref={spamInputRef}
+                    id="i-spam"
+                    name="spam_check"
+                    type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    autoComplete="off"
+                    maxLength={3}
+                    required
+                    placeholder={t('form.spamPh')}
+                    value={spamAnswer}
+                    onChange={(e) => {
+                      const val = e.target.value.replace(/[^\d]/g, '');
+                      setSpamAnswer(val);
+                      handleFieldUpdate(name, email, service, message, val);
+                    }}
+                    aria-describedby="e-spam"
+                    aria-invalid={Boolean(errors.spam)}
+                    className={`${inputBaseClass} font-mono-tech max-w-[140px] ${
+                      errors.spam
+                        ? 'border-[var(--err)]'
+                        : 'border-[var(--line-strong)] focus:border-[var(--accent)]'
+                    }`}
+                  />
+                  <button
+                    type="button"
+                    onClick={handleRefreshChallenge}
+                    aria-label={t('form.spamRefresh')}
+                    title={t('form.spamRefresh')}
+                    className="grid h-[46px] w-[46px] shrink-0 cursor-pointer place-items-center rounded-[10px] border border-[var(--line-strong)] bg-[var(--bg)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)] active:scale-95"
+                  >
+                    <RefreshCw className="h-4 w-4" />
+                  </button>
+                </div>
+                <span
+                  id="e-spam"
+                  aria-live="polite"
+                  className="mt-1 block min-h-[1.15em] text-[0.82rem] text-[var(--err)]"
+                >
+                  {errors.spam ? t(errors.spam) : ''}
                 </span>
               </div>
 
