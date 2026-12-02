@@ -1,6 +1,13 @@
 export type Lang = 'en' | 'hu';
 export type Theme = 'light' | 'dark';
-export type ViewId = 'home' | 'services' | 'work' | 'contact';
+export type ViewId =
+  | 'home'
+  | 'about'
+  | 'services'
+  | 'work'
+  | 'contact'
+  | 'privacy'
+  | 'legal';
 export type ServiceCode =
   | 'cleaning'
   | 'repaste'
@@ -38,6 +45,42 @@ export interface ServiceCategory {
   subtitleKey?: string;
   rows: ServiceRow[];
   footerNoteKey?: string;
+}
+
+export interface ServiceHighlightCard {
+  id: string;
+  code: ServiceCode;
+  src: string;
+  altKey: string;
+  titleKey: string;
+  descKey: string;
+  priceKey: string;
+}
+
+export interface AboutValue {
+  index: string;
+  titleKey: string;
+  descKey: string;
+}
+
+export interface TeamMember {
+  id: string;
+  name: string;
+  roleKey: string;
+  specialtyKey: string;
+  bioKey: string;
+}
+
+export interface BusinessHourRow {
+  id: string;
+  dayKey: string;
+  hoursKey: string;
+}
+
+export interface PolicySection {
+  index: string;
+  titleKey: string;
+  bodyKey: string;
 }
 
 export interface WorkflowStep {

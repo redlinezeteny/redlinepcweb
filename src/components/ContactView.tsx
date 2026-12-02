@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { ALLOWED_SERVICES, CONTACT_CONFIG } from '../data/copy';
+import { ALLOWED_SERVICES, BUSINESS_HOURS, CONTACT_CONFIG } from '../data/copy';
 import { isSupabaseConfigured, saveAppointmentRequest } from '../lib/supabase';
 import type { Lang, ServiceCode } from '../types';
 import { MagneticButton } from './MagneticButton';
@@ -569,6 +569,21 @@ export function ContactView({
           </div>
 
           <div className="space-y-3 border-t border-[var(--line)] pt-4 text-[0.88rem]">
+            <div>
+              <div className="text-xs font-semibold tracking-wider text-[var(--ink-3)] uppercase">
+                {t('contact.hoursH')}
+              </div>
+              <dl className="mt-1.5 space-y-1">
+                {BUSINESS_HOURS.map((row) => (
+                  <div key={row.id} className="flex items-baseline justify-between gap-3">
+                    <dt className="text-[var(--ink-2)]">{t(row.dayKey)}</dt>
+                    <dd className="font-mono-tech text-right text-[var(--ink)]">
+                      {t(row.hoursKey)}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
             <div>
               <div className="text-xs font-semibold tracking-wider text-[var(--ink-3)] uppercase">
                 {t('contact.coverageLabel')}

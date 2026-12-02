@@ -19,6 +19,7 @@ interface HeaderProps {
 
 const NAV_ITEMS: { id: ViewId; labelKey: string }[] = [
   { id: 'home', labelKey: 'nav.home' },
+  { id: 'about', labelKey: 'nav.about' },
   { id: 'services', labelKey: 'nav.services' },
   { id: 'work', labelKey: 'nav.work' },
   { id: 'contact', labelKey: 'nav.contact' },
@@ -114,6 +115,31 @@ export function Header({
                 </a>
               </div>
 
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[var(--line)] pt-2 text-xs">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('privacy')}
+                  className={`inline-flex min-h-[44px] cursor-pointer items-center bg-transparent py-1 transition-colors ${
+                    activeView === 'privacy'
+                      ? 'font-semibold text-[var(--accent-ink)]'
+                      : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
+                  }`}
+                >
+                  {t('nav.privacy')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('legal')}
+                  className={`inline-flex min-h-[44px] cursor-pointer items-center bg-transparent py-1 transition-colors ${
+                    activeView === 'legal'
+                      ? 'font-semibold text-[var(--accent-ink)]'
+                      : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
+                  }`}
+                >
+                  {t('nav.legal')}
+                </button>
+              </div>
+
               <p className="text-xs leading-relaxed text-[var(--ink-3)]">
                 {t('contact.coverageList')}
               </p>
@@ -151,7 +177,7 @@ export function Header({
               <span>RedlinePC</span>
             </a>
 
-            <nav className="hidden items-center gap-7 md:flex" aria-label={t('a11y.primaryNav')}>
+            <nav className="hidden items-center gap-5 md:flex lg:gap-7" aria-label={t('a11y.primaryNav')}>
               {NAV_ITEMS.map((item) => {
                 const isCurrent = activeView === item.id;
                 return (

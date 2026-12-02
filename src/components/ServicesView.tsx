@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Check, ChevronDown } from 'lucide-react';
-import { FAQ_ITEMS, SERVICE_CATEGORIES } from '../data/copy';
+import { Check, ChevronDown, Monitor } from 'lucide-react';
+import { FAQ_ITEMS, SERVICE_CATEGORIES, SERVICE_HIGHLIGHTS } from '../data/copy';
 import type { CalculatorSelection, ServiceCode } from '../types';
 import { MagneticButton } from './MagneticButton';
 import { ScrollReveal } from './ScrollReveal';
@@ -28,6 +28,7 @@ function formatHuf(amount: number): string {
 export function ServicesView({ t, onSelectService, onRequestPackage }: ServicesViewProps) {
   const [openFaqId, setOpenFaqId] = useState<string | null>(FAQ_ITEMS[0]?.id ?? null);
   const [calc, setCalc] = useState<CalculatorSelection>(INITIAL_CALC);
+  const [failedVisuals, setFailedVisuals] = useState<Record<string, boolean>>({});
 
   const upgradePrices: Record<0 | 1 | 2 | 3, number> = {
     0: 0,
@@ -109,6 +110,59 @@ export function ServicesView({ t, onSelectService, onRequestPackage }: ServicesV
         <p className="max-w-[520px] text-[0.98rem] text-[var(--ink-2)] sm:text-[1.08rem]">
           {t('services.sub')}
         </p>
+      </div>
+
+      <div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-3 md:mb-12 md:gap-5">
+        {SERVICE_HIGHLIGHTS.map((card) => (
+          <div
+            key={card.id}
+            className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--bg-alt)]"
+          >
+            <div className="aspect-[16/10] w-full overflow-hidden bg-[#141416]">
+              {failedVisuals[card.id] ? (
+                <div className="flex h-full w-full items-center justify-center bg-[#141416] text-white/75">
+                  <Monitor className="h-8 w-8 text-[var(--coral)]" />
+                </div>
+              ) : (
+                <img
+                  src={card.src}
+                  alt={t(card.altKey)}
+                  referrerPolicy="no-referrer"
+                  onError={() => setFailedVisuals((prev) => ({ ...prev, [card.id]: true }))}
+                  className="block h-full w-full object-cover object-center"
+                />
+              )}
+            </div>
+            <div className="flex flex-1 flex-col justify-between gap-3 p-4">
+              <div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <h2 className="text-[0.98rem] font-semibold tracking-tight text-[var(--ink)]">
+                    {t(card.titleKey)}
+                  </h2>
+                  <span className="font-mono-tech shrink-0 text-xs font-medium whitespace-nowrap text-[var(--accent-ink)]">
+                    {t(card.priceKey)}
+                  </span>
+                </div>
+                <p className="mt-1.5 text-[0.86rem] leading-relaxed text-[var(--ink-2)]">
+                  {t(card.descKey)}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onSelectService(card.code)}
+                className="group inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 self-start bg-transparent px-0.5 py-1 text-[0.88rem] font-medium whitespace-nowrap text-[var(--accent-ink)] underline-offset-4 hover:underline"
+              >
+                <span>{t('services.pick')}</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[3px]"
+                >
+                  ›
+                </span>
+              </button>
+            </div>
+          </div>
+        ))}
       </div>
 
       <div className="space-y-9 pb-10 sm:space-y-10 sm:pb-12">

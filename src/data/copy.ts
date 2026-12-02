@@ -1,10 +1,15 @@
 import type {
+  AboutValue,
   BudgetTier,
   BuildPhoto,
+  BusinessHourRow,
   FaqItem,
   Lang,
+  PolicySection,
   ServiceCategory,
   ServiceCode,
+  ServiceHighlightCard,
+  TeamMember,
   WorkflowStep,
 } from '../types';
 
@@ -226,9 +231,85 @@ export const FAQ_ITEMS: FaqItem[] = [
   { id: 'payment', questionKey: 'faq.q6', answerKey: 'faq.a6' },
 ];
 
+export const SERVICE_HIGHLIGHTS: ServiceHighlightCard[] = [
+  {
+    id: 'highlight-clean',
+    code: 'cleaning',
+    src: '/assets/aistudio/tisztagep_1044023c.jpg',
+    altKey: 'work.cleanAlt',
+    titleKey: 'services.vis1T',
+    descKey: 'services.vis1D',
+    priceKey: 'services.vis1P',
+  },
+  {
+    id: 'highlight-parts',
+    code: 'upgrade',
+    src: '/assets/aistudio/build-2_48a694d2.jpg',
+    altKey: 'work.alt3',
+    titleKey: 'services.vis2T',
+    descKey: 'services.vis2D',
+    priceKey: 'services.vis2P',
+  },
+  {
+    id: 'highlight-build',
+    code: 'build',
+    src: '/assets/aistudio/build-1_03269802.jpg',
+    altKey: 'work.alt1',
+    titleKey: 'services.vis3T',
+    descKey: 'services.vis3D',
+    priceKey: 'services.vis3P',
+  },
+];
+
+export const ABOUT_VALUES: AboutValue[] = [
+  { index: '01', titleKey: 'about.v1T', descKey: 'about.v1D' },
+  { index: '02', titleKey: 'about.v2T', descKey: 'about.v2D' },
+  { index: '03', titleKey: 'about.v3T', descKey: 'about.v3D' },
+  { index: '04', titleKey: 'about.v4T', descKey: 'about.v4D' },
+];
+
+export const TEAM_MEMBERS: TeamMember[] = [
+  {
+    id: 'zeteny',
+    name: 'Bánfi Gábor Zétény',
+    roleKey: 'about.t1Role',
+    specialtyKey: 'about.t1Spec',
+    bioKey: 'about.t1Bio',
+  },
+  {
+    id: 'imre',
+    name: 'Szokolai Imre',
+    roleKey: 'about.t2Role',
+    specialtyKey: 'about.t2Spec',
+    bioKey: 'about.t2Bio',
+  },
+];
+
+export const BUSINESS_HOURS: BusinessHourRow[] = [
+  { id: 'weekdays', dayKey: 'contact.hMonFri', hoursKey: 'contact.hMonFriVal' },
+  { id: 'saturday', dayKey: 'contact.hSat', hoursKey: 'contact.hSatVal' },
+  { id: 'sunday', dayKey: 'contact.hSun', hoursKey: 'contact.hSunVal' },
+];
+
+export const PRIVACY_SECTIONS: PolicySection[] = [
+  { index: '01', titleKey: 'privacy.s1T', bodyKey: 'privacy.s1B' },
+  { index: '02', titleKey: 'privacy.s2T', bodyKey: 'privacy.s2B' },
+  { index: '03', titleKey: 'privacy.s3T', bodyKey: 'privacy.s3B' },
+  { index: '04', titleKey: 'privacy.s4T', bodyKey: 'privacy.s4B' },
+];
+
+export const LEGAL_SECTIONS: PolicySection[] = [
+  { index: '01', titleKey: 'legal.s1T', bodyKey: 'legal.s1B' },
+  { index: '02', titleKey: 'legal.s2T', bodyKey: 'legal.s2B' },
+  { index: '03', titleKey: 'legal.s3T', bodyKey: 'legal.s3B' },
+  { index: '04', titleKey: 'legal.s4T', bodyKey: 'legal.s4B' },
+];
+
 export const COPY: Record<Lang, Record<string, string>> = {
   hu: {
     'meta.title': 'RedlinePC - Gyors. Tiszta. Stabil.',
+    'meta.desc':
+      'Asztali PC tisztítás, Arctic MX-6 újrapasztázás, hardverbővítés, Windows telepítés és egyedi gépépítés Hódmezővásárhelyen és kiszállással.',
     'a11y.skip': 'Ugrás a tartalomra',
     'a11y.primaryNav': 'Fő navigáció',
     'a11y.mobileNav': 'Mobil navigáció',
@@ -238,9 +319,12 @@ export const COPY: Record<Lang, Record<string, string>> = {
     'a11y.menuClose': 'Menü bezárása',
 
     'nav.home': 'Áttekintés',
+    'nav.about': 'Rólunk',
     'nav.services': 'Szolgáltatások',
     'nav.work': 'Munkáink',
     'nav.contact': 'Kapcsolat',
+    'nav.privacy': 'Adatvédelem',
+    'nav.legal': 'Jogi nyilatkozat',
 
     'home.title': 'Gyors. Tiszta. Stabil.',
     'home.sub':
@@ -284,6 +368,15 @@ export const COPY: Record<Lang, Record<string, string>> = {
     'services.title': 'Szolgáltatások és árak',
     'services.sub': 'Tiszta, előre látható díjak — munka előtt minden részletet egyeztetünk.',
     'services.pick': 'Kiválasztás',
+    'services.vis1T': 'Tisztítás és MX-6 pasztázás',
+    'services.vis1D': 'Komplett belső portalanítás, szűrők és ventilátorok tisztítása, hőmérséklet-csökkentés.',
+    'services.vis1P': '3 000 – 4 000 Ft',
+    'services.vis2T': 'Hardveres bővítés',
+    'services.vis2D': 'SSD, RAM, GPU vagy tápegység beépítése tiszta kábelvezetéssel és teszttel.',
+    'services.vis2P': '3 000 – 5 000 Ft',
+    'services.vis3T': 'Egyedi gépépítés',
+    'services.vis3D': 'Teljes összeállítás hozott vagy egyeztetett alkatrészekből, 2–4 napos határidővel.',
+    'services.vis3P': 'Egyeztetés alapján',
 
     'services.cat1T': 'Karbantartás',
     'services.s1T': 'PC belső tisztítás / portalanítás',
@@ -431,9 +524,86 @@ export const COPY: Record<Lang, Record<string, string>> = {
       'Személyes átadás-átvétel Hódmezővásárhelyen előzetes egyeztetéssel. Autóval történő kiszállás is megoldható (Szeged, Makó, Szentes, Orosháza és környéke — feltételek előre megbeszélve). Fizetés készpénzben és átutalással.',
     'contact.coverageLabel': 'Kiszállási körzet',
     'contact.coverageList': 'Hódmezővásárhely · Szeged · Makó · Szentes · Orosháza',
+    'contact.hoursH': 'Nyitvatartás',
+    'contact.hMonFri': 'Hétfő – Péntek',
+    'contact.hMonFriVal': '09:00 – 18:00',
+    'contact.hSat': 'Szombat',
+    'contact.hSatVal': '10:00 – 14:00',
+    'contact.hSun': 'Vasárnap',
+    'contact.hSunVal': 'Zárva (egyeztetéssel)',
     'contact.paymentLabel': 'Fizetés',
     'contact.paymentValue': 'Készpénz · Banki átutalás',
     'contact.lt': 'Facebook és HardverApró (Linktree)',
+
+    'about.title': 'Rólunk',
+    'about.sub':
+      'Hódmezővásárhelyi asztali PC-szerviz és egyedi gépépítő műhely — átlátható munkadíjakkal, tiszta szereléssel és gyors átfutással.',
+    'about.photoAlt':
+      'Elkészült egyedi fekete gamer és munkaállomás számítógép tiszta kábelezéssel és Fractal légáramlási ventilátorokkal',
+    'about.storyH': 'Történetünk',
+    'about.storyP1':
+      'A RedlinePC abból az igényből született Hódmezővásárhelyen, hogy az asztali gépek tulajdonosai átlátható áron, többhetes várakozás nélkül kapjanak valóban gondos portalanítást, újrapasztázást és bővítést.',
+    'about.storyP2':
+      'Ma már Csongrád-Csanád megye több városából (Szeged, Makó, Szentes, Orosháza) hoznak hozzánk gépeket, igény esetén személyes kiszállással is — egyszerre egy gépre fókuszálva.',
+    'about.missionH': 'Küldetésünk',
+    'about.missionP':
+      'Hogy minden ránk bízott asztali számítógép halkabban, hűvösebben és megbízhatóbban térjen vissza a tulajdonosához, meglepetésszerű felárak nélkül.',
+    'about.visionH': 'Jövőképünk',
+    'about.visionP':
+      'A térség legmegbízhatóbb helyi PC-műhelyeként hosszú távú karbantartási partnerré válni mindennapi felhasználók, diákok, gamerek és alkotók számára.',
+    'about.valuesH': 'Alapelveink',
+    'about.v1T': 'Előre rögzített díjak',
+    'about.v1D': 'Minden munka előtt pontos árat egyeztetünk — rejtett költségek nélkül.',
+    'about.v2T': 'Rendezett kivitelezés',
+    'about.v2D': 'Alapos portalanítás, Arctic MX-6 hővezető paszta és tiszta kábelvezetés minden gépben.',
+    'about.v3T': 'Őszinte szakmai határok',
+    'about.v3D': 'Laptopoknál csak szoftvert, videokártyáknál és konzoloknál csak biztonságos munkát vállalunk.',
+    'about.v4T': '24 órás gyors átfutás',
+    'about.v4D': 'A legtöbb tisztítás, pasztázás és bővítés másnapra kész, az egyedi építés pedig 2–4 nap.',
+    'about.teamH': 'Csapatunk',
+    'about.teamSub': 'Kétfős műhelyünkben szinte minden munkát közösen, egymást kiegészítve végzünk el — az egyeztetéstől a tesztelésig.',
+    'about.t1Role': 'Társalapító · PC-szerviz, szoftver és gépépítés',
+    'about.t1Spec': 'Tisztítás · Windows 10/11 · Közös építés',
+    'about.t1Bio':
+      'Imrével közösen végzi a gépek portalanítását, pasztázását, bővítését és az egyedi építéseket, emellett kezeli a Windows-telepítéseket és az időpont-egyeztetést.',
+    'about.t2Role': 'Társalapító · Gépépítő és hardverspecialista',
+    'about.t2Spec': 'Egyedi építés · Arctic MX-6 · Bővítés',
+    'about.t2Bio':
+      'Zéténnyel együtt viszi az egyedi gépek összerakását, a hardveres bővítéseket, az alapos tisztítást, a pasztázást és a terheléses teszteket.',
+    'about.ctaContact': 'Időpont egyeztetése',
+    'about.ctaServices': 'Szolgáltatások és árak',
+
+    'privacy.title': 'Adatvédelmi tájékoztató',
+    'privacy.sub': 'Átlátható összefoglaló a weboldalon megadott adatok és a böngészőben tárolt beállítások kezeléséről.',
+    'privacy.s1T': 'A szolgáltatás és a projekt jellege',
+    'privacy.s1B':
+      'A RedlinePC weboldal a hódmezővásárhelyi asztali PC-szerviz bemutatására és időpont-egyeztetésére szolgál, egyúttal oktatási webfejlesztési projektként is működik. Nem használunk hirdetési követőkódokat, analitikai profilozást vagy sütibannert.',
+    'privacy.s2T': 'Kapcsolatfelvételi űrlap adatai',
+    'privacy.s2B':
+      'Az űrlapon önként megadott nevet, e-mail-címet, kiválasztott szolgáltatást és üzenetet kizárólag az időpont-egyeztetés és árajánlat megválaszolása céljából rögzítjük biztonságos adatbázisban (Supabase) és továbbítjuk e-mail értesítésként. Adataidat harmadik félnek nem adjuk tovább.',
+    'privacy.s3T': 'Helyi böngésző-tárhely (localStorage)',
+    'privacy.s3B':
+      'A böngésződ helyi tárhelyén csak az oldal működéséhez szükséges beállításokat mentjük: a választott nyelvet (EN/HU), a világos/sötét témát, valamint az űrlap spamszűréséhez használt időbélyeget.',
+    'privacy.s4T': 'Adatmódosítás és törlési kérelem',
+    'privacy.s4B':
+      'Bármikor kérheted a megadott megkeresésed módosítását vagy végleges törlését a Kapcsolat oldalon keresztül, illetve Instagramon (@redline_pc_hun).',
+    'privacy.backContact': 'Vissza a Kapcsolat oldalra',
+
+    'legal.title': 'ÁSZF és jogi nyilatkozat',
+    'legal.sub': 'Szolgáltatói adatok, vállalási feltételek és oktatási nyilatkozat.',
+    'legal.s1T': 'Üzemeltetői és projektinformációk',
+    'legal.s1B':
+      'Szolgáltató: RedlinePC (Hódmezővásárhely, Csongrád-Csanád megye). Elérhetőség: a weboldal Kapcsolat űrlapján és az @redline_pc_hun Instagram-oldalon. A feltüntetett jogi mintaszöveg egyúttal oktatási projektkövetelményeket is kiszolgál.',
+    'legal.s2T': 'Árképzés és előzetes egyeztetés',
+    'legal.s2B':
+      'A Szolgáltatások oldalon feltüntetett munkadíjak forintban értendők. Egyedi PC-építésnél, konzoltisztításnál és előre nem ismert hibánál (2 000 Ft bevizsgálás) minden lépést és végösszeget előre jóváhagyunk a munka megkezdése előtt.',
+    'legal.s3T': 'Vállalási határok és teljesítés',
+    'legal.s3B':
+      'Laptopok esetén kizárólag szoftveres munkát vállalunk; videokártya-megbontást és komolyabb konzol-javítást nem végzünk. A karbantartás és bővítés jellemzően 24 órán belül, az egyedi építés 2–4 napon belül készül el; fizetés átvételkor készpénzben vagy átutalással történik.',
+    'legal.s4T': 'Szerzői jog és külső hivatkozások',
+    'legal.s4B':
+      'A bemutatott műhelyfotók és szövegek a RedlinePC szellemi tulajdonát képezik. A láblécben és a Kapcsolat oldalon található Instagram és Linktree hivatkozások hivatalos külső csatornákra mutatnak.',
+    'legal.backServices': 'Szolgáltatások megtekintése',
 
     'form.name': 'Név',
     'form.namePh': 'Kovács Ádám',
@@ -476,6 +646,8 @@ export const COPY: Record<Lang, Record<string, string>> = {
   },
   en: {
     'meta.title': 'RedlinePC - Fast. Clean. Stable.',
+    'meta.desc':
+      'Desktop PC cleaning, Arctic MX-6 repasting, hardware upgrades, Windows setup, and custom builds in Hódmezővásárhely with car pickup.',
     'a11y.skip': 'Skip to content',
     'a11y.primaryNav': 'Primary navigation',
     'a11y.mobileNav': 'Mobile navigation',
@@ -485,9 +657,12 @@ export const COPY: Record<Lang, Record<string, string>> = {
     'a11y.menuClose': 'Close navigation menu',
 
     'nav.home': 'Overview',
+    'nav.about': 'About Us',
     'nav.services': 'Services',
     'nav.work': 'Our Work',
     'nav.contact': 'Contact',
+    'nav.privacy': 'Privacy Policy',
+    'nav.legal': 'Terms & Legal',
 
     'home.title': 'Fast. Clean. Stable.',
     'home.sub':
@@ -531,6 +706,15 @@ export const COPY: Record<Lang, Record<string, string>> = {
     'services.title': 'Services & Pricing',
     'services.sub': 'Transparent HUF rates agreed before any work starts.',
     'services.pick': 'Request',
+    'services.vis1T': 'Cleaning & MX-6 Repaste',
+    'services.vis1D': 'Complete internal dust removal, fan and filter cleaning, and lower operating temperatures.',
+    'services.vis1P': '3,000 – 4,000 Ft',
+    'services.vis2T': 'Hardware Upgrades',
+    'services.vis2D': 'Clean installation of SSDs, RAM, GPUs, or power supplies with tidy cable routing.',
+    'services.vis2P': '3,000 – 5,000 Ft',
+    'services.vis3T': 'Custom PC Builds',
+    'services.vis3D': 'Full desktop assembly from your parts or ours, delivered in 2–4 days after stability testing.',
+    'services.vis3P': 'By quote',
 
     'services.cat1T': 'Maintenance',
     'services.s1T': 'PC internal cleaning & dust removal',
@@ -676,9 +860,86 @@ export const COPY: Record<Lang, Record<string, string>> = {
       'Drop-off and pickup in Hódmezővásárhely by appointment. Car pickup available around Szeged, Makó, Szentes, Orosháza, and nearby towns with travel terms agreed upfront.',
     'contact.coverageLabel': 'Pickup area',
     'contact.coverageList': 'Hódmezővásárhely · Szeged · Makó · Szentes · Orosháza',
+    'contact.hoursH': 'Business hours',
+    'contact.hMonFri': 'Monday – Friday',
+    'contact.hMonFriVal': '09:00 – 18:00',
+    'contact.hSat': 'Saturday',
+    'contact.hSatVal': '10:00 – 14:00',
+    'contact.hSun': 'Sunday',
+    'contact.hSunVal': 'Closed (by appointment)',
     'contact.paymentLabel': 'Payment',
     'contact.paymentValue': 'Cash · Bank transfer',
     'contact.lt': 'Facebook & HardverApró (Linktree)',
+
+    'about.title': 'About Us',
+    'about.sub':
+      'Desktop PC maintenance and custom build workshop in Hódmezővásárhely — clear upfront rates, tidy workmanship, and fast turnaround.',
+    'about.photoAlt':
+      'Completed black custom gaming and workstation PC with clean cable management and Fractal airflow fans',
+    'about.storyH': 'Our story',
+    'about.storyP1':
+      'RedlinePC began in Hódmezővásárhely to give desktop PC owners a reliable local workshop where thorough dust removal, thermal repasting, and upgrades happen quickly and transparently.',
+    'about.storyP2':
+      'Today we serve clients across Csongrád-Csanád County—including Szeged, Makó, Szentes, and Orosháza with arranged car pickup—handling one system at a time with careful testing.',
+    'about.missionH': 'Our mission',
+    'about.missionP':
+      'To return every desktop cooler, quieter, and more stable than it arrived, with honest pricing agreed before any screwdriver touches the case.',
+    'about.visionH': 'Our vision',
+    'about.visionP':
+      'To remain the most trusted local PC care and custom-build workshop in the region for everyday users, students, gamers, and creators.',
+    'about.valuesH': 'Core values',
+    'about.v1T': 'Upfront pricing',
+    'about.v1D': 'Every labor fee is confirmed in HUF before work begins—zero surprise add-ons.',
+    'about.v2T': 'Clean workmanship',
+    'about.v2D': 'Thorough dust extraction, Arctic MX-6 thermal compound, and neat cable routing inside every machine.',
+    'about.v3T': 'Clear service scope',
+    'about.v3D': 'We focus on desktop hardware, software-only laptop upkeep, and safe diagnostics without risky shortcuts.',
+    'about.v4T': '24-hour turnaround',
+    'about.v4D': 'Most cleanings, repastes, and component upgrades finish within 24 hours; custom builds take 2–4 days.',
+    'about.teamH': 'Meet the team',
+    'about.teamSub': 'As a two-person workshop, we handle nearly every job side by side—from initial consultation to final testing.',
+    'about.t1Role': 'Co-Founder · PC Service, Software & Builds',
+    'about.t1Spec': 'Cleaning · Windows 10/11 · Shared Builds',
+    'about.t1Bio':
+      'Works alongside Imre on deep cleaning, repasting, hardware upgrades, and custom builds, while also handling Windows setups and client scheduling.',
+    'about.t2Role': 'Co-Founder · System Builder & Hardware Specialist',
+    'about.t2Spec': 'Custom Builds · Arctic MX-6 · Upgrades',
+    'about.t2Bio':
+      'Partners with Zétény on custom PC builds, component upgrades, thorough dust removal, thermal repasting, and stability testing.',
+    'about.ctaContact': 'Book a service',
+    'about.ctaServices': 'Explore services & pricing',
+
+    'privacy.title': 'Privacy Policy',
+    'privacy.sub': 'Clear overview of how contact inquiries and browser preferences are handled on this website.',
+    'privacy.s1T': 'Service & educational project notice',
+    'privacy.s1B':
+      'RedlinePC serves both as a local desktop PC service portal in Hódmezővásárhely and as a bilingual web application showcase. We do not run advertising trackers, third-party analytics profiles, or behavioral cookies.',
+    'privacy.s2T': 'Contact & booking form information',
+    'privacy.s2B':
+      'When you submit the booking form, your name, email address, chosen service, and message details are stored in our booking database (Supabase) and delivered via email solely so we can respond to your inquiry. We never sell or share visitor data with marketers.',
+    'privacy.s3T': 'Local browser storage',
+    'privacy.s3B':
+      'Your browser stores only minimal local preferences—active language (EN/HU), selected light or dark theme, and a local anti-spam timestamp—so your experience stays consistent across pages.',
+    'privacy.s4T': 'Access & deletion requests',
+    'privacy.s4B':
+      'You may request review, correction, or deletion of any submitted appointment inquiry at any time by messaging us via the Contact page or Instagram (@redline_pc_hun).',
+    'privacy.backContact': 'Back to Contact',
+
+    'legal.title': 'Terms & Legal Notice',
+    'legal.sub': 'Provider details, sample service terms, and educational showcase disclaimer.',
+    'legal.s1T': 'Provider details & project scope',
+    'legal.s1B':
+      'Operator: RedlinePC (Hódmezővásárhely, Csongrád-Csanád County, Hungary). Official channels include the Contact form on this site and Instagram (@redline_pc_hun). These sample legal clauses also fulfill educational web-engineering project requirements.',
+    'legal.s2T': 'Pricing & advance confirmation',
+    'legal.s2B':
+      'Published labor rates are listed in HUF. Custom PC builds, console inspections, and unknown-fault diagnostics (2,000 Ft) are always quoted and approved upfront before any work proceeds.',
+    'legal.s3T': 'Service boundaries & turnaround',
+    'legal.s3B':
+      'Laptops are accepted for software work only (no laptop hardware repairs, GPU disassembly, or major console soldering). Standard maintenance and upgrades complete within ~24 hours; custom builds take 2–4 days. Payment is accepted via cash or bank transfer upon pickup.',
+    'legal.s4T': 'Intellectual property & external links',
+    'legal.s4B':
+      'All workshop photographs, visual layouts, and copy belong to RedlinePC. Links to Instagram and Linktree open official RedlinePC social pages outside this domain.',
+    'legal.backServices': 'Browse services & pricing',
 
     'form.name': 'Name',
     'form.namePh': 'Alex Kovacs',

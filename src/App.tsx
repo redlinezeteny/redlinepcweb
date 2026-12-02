@@ -1,17 +1,27 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { AboutView } from './components/AboutView';
 import { ContactView } from './components/ContactView';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HomeView } from './components/HomeView';
 import { IntroCurtain } from './components/IntroCurtain';
 import { Lightbox } from './components/Lightbox';
+import { PolicyView } from './components/PolicyView';
 import { ServicesView } from './components/ServicesView';
 import { WorkView } from './components/WorkView';
 import { BUDGET_TIERS, COPY } from './data/copy';
 import type { BudgetTierId, BuildPhoto, Lang, ServiceCode, Theme, ViewId } from './types';
 
-const VALID_VIEWS: readonly ViewId[] = ['home', 'services', 'work', 'contact'];
+const VALID_VIEWS: readonly ViewId[] = [
+  'home',
+  'about',
+  'services',
+  'work',
+  'contact',
+  'privacy',
+  'legal',
+];
 
 function getInitialView(): ViewId {
   if (typeof window === 'undefined') return 'home';
@@ -20,11 +30,11 @@ function getInitialView(): ViewId {
 }
 
 function getInitialLang(): Lang {
-  if (typeof window === 'undefined') return 'hu';
+  if (typeof window === 'undefined') return 'en';
   try {
-    return localStorage.getItem('redlinepc_lang') === 'en' ? 'en' : 'hu';
+    return localStorage.getItem('redlinepc_lang') === 'hu' ? 'hu' : 'en';
   } catch {
-    return 'hu';
+    return 'en';
   }
 }
 
@@ -50,7 +60,7 @@ export default function App() {
 
   const t = useCallback(
     (key: string): string => {
-      return (COPY[lang] && COPY[lang][key]) || COPY.hu[key] || COPY.en[key] || key;
+      return (COPY[lang] && COPY[lang][key]) || COPY.en[key] || COPY.hu[key] || key;
     },
     [lang]
   );
@@ -58,6 +68,10 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.title = t('meta.title');
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', t('meta.desc'));
+    }
     try {
       localStorage.setItem('redlinepc_lang', lang);
     } catch {
@@ -188,6 +202,7 @@ export default function App() {
               {activeView === 'home' && (
                 <HomeView ready={ready} t={t} onNavigate={handleNavigate} />
               )}
+              {activeView === 'about' && <AboutView t={t} onNavigate={handleNavigate} />}
               {activeView === 'services' && (
                 <ServicesView
                   t={t}
@@ -212,6 +227,12 @@ export default function App() {
                   onServiceChange={setSelectedService}
                 />
               )}
+              {activeView === 'privacy' && (
+                <PolicyView variant="privacy" t={t} onNavigate={handleNavigate} />
+              )}
+              {activeView === 'legal' && (
+                <PolicyView variant="legal" t={t} onNavigate={handleNavigate} />
+              )}
             </motion.div>
           </AnimatePresence>
         </MotionConfig>
@@ -223,7 +244,7 @@ export default function App() {
         onClose={() => setLightboxPhoto(null)}
       />
 
-      <Footer t={t} onNavigate={handleNavigate} />
+      <Footer activeView={activeView} t={t} onNavigate={handleNavigate} />
     </div>
   );
 }
