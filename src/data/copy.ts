@@ -15,7 +15,7 @@ import type {
 
 export const CONTACT_CONFIG = {
   notifyEmail: 'zetenybanfi0@gmail.com',
-  web3formsKey: '',
+  web3formsKey: '95d60c6f-2f99-4e59-b43a-d336f868c340',
   endpointUrl: '',
 };
 

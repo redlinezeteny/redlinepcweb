@@ -244,79 +244,107 @@ export function ContactView({
     const timeoutId = window.setTimeout(() => controller.abort(), 12000);
 
     try {
-      const sendEmailNotification = async () => {
-        if (hasFormSubmit) {
-          const res = await fetch(
-            `https://formsubmit.co/ajax/${encodeURIComponent(notifyEmail)}`,
-            {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                Accept: 'application/json',
-              },
-              signal: controller.signal,
-              body: JSON.stringify({
-                name: cleanName,
-                email: cleanEmail,
-                _replyto: cleanEmail,
-                _subject: `[RedlinePC] ${serviceLabel} - ${cleanName}`,
-                _template: 'table',
-                _honey: gotcha,
-                _captcha: 'false',
-                service: `${serviceLabel} (${service})`,
-                language: lang.toUpperCase(),
-                message: cleanMsg,
-              }),
-            }
-          );
-
-          const data = (await res.json().catch(() => ({}))) as {
-            success?: boolean | string;
-            message?: string;
-          };
-          const okFlag = data.success === true || data.success === 'true';
-          const needsActivation = /activation/i.test(String(data.message ?? ''));
-          if (!res.ok || (!okFlag && !needsActivation)) {
-            throw new Error(`HTTP ${res.status}`);
-          }
-          return;
-        }
-
-        const targetUrl = hasWeb3 ? 'https://api.web3forms.com/submit' : customUrl;
-        const payload = hasWeb3
-          ? {
-              access_key: w3Key,
-              subject: `[RedlinePC] ${serviceLabel} - ${cleanName}`,
-              from_name: 'RedlinePC Website',
-              name: cleanName,
-              email: cleanEmail,
-              replyto: cleanEmail,
-              service: `${serviceLabel} (${service})`,
-              message: cleanMsg,
-              botcheck: gotcha !== '',
-            }
-          : {
-              name: cleanName,
-              email: cleanEmail,
-              _replyto: cleanEmail,
-              service: `${serviceLabel} (${service})`,
-              message: cleanMsg,
-              _subject: `[RedlinePC] ${serviceLabel} - ${cleanName}`,
-              _gotcha: gotcha,
-            };
-
-        const res = await fetch(targetUrl, {
+      const sendViaWeb3Forms = async () => {
+        const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             Accept: 'application/json',
           },
           signal: controller.signal,
-          body: JSON.stringify(payload),
+          body: JSON.stringify({
+            access_key: w3Key,
+            subject: `[RedlinePC] ${serviceLabel} - ${cleanName}`,
+            from_name: 'RedlinePC Website',
+            name: cleanName,
+            email: cleanEmail,
+            replyto: cleanEmail,
+            service: `${serviceLabel} (${service})`,
+            language: lang.toUpperCase(),
+            message: cleanMsg,
+          }),
         });
 
         const data = (await res.json().catch(() => ({}))) as { success?: boolean };
-        if (!res.ok || (hasWeb3 && !data.success)) {
+        if (!res.ok || !data.success) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+      };
+
+      const sendViaFormSubmit = async () => {
+        const res = await fetch(
+          `https://formsubmit.co/ajax/${encodeURIComponent(notifyEmail)}`,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            signal: controller.signal,
+            body: JSON.stringify({
+              name: cleanName,
+              email: cleanEmail,
+              _replyto: cleanEmail,
+              _subject: `[RedlinePC] ${serviceLabel} - ${cleanName}`,
+              _template: 'table',
+              _honey: gotcha,
+              _captcha: 'false',
+              service: `${serviceLabel} (${service})`,
+              language: lang.toUpperCase(),
+              message: cleanMsg,
+            }),
+          }
+        );
+
+        const data = (await res.json().catch(() => ({}))) as {
+          success?: boolean | string;
+          message?: string;
+        };
+        const okFlag = data.success === true || data.success === 'true';
+        const needsActivation = /activation/i.test(String(data.message ?? ''));
+        if (!res.ok || (!okFlag && !needsActivation)) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+      };
+
+      const sendEmailNotification = async () => {
+        if (hasWeb3) {
+          try {
+            await sendViaWeb3Forms();
+            return;
+          } catch (web3Err) {
+            if (hasFormSubmit) {
+              await sendViaFormSubmit();
+              return;
+            }
+            throw web3Err;
+          }
+        }
+
+        if (hasFormSubmit) {
+          await sendViaFormSubmit();
+          return;
+        }
+
+        const res = await fetch(customUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          signal: controller.signal,
+          body: JSON.stringify({
+            name: cleanName,
+            email: cleanEmail,
+            _replyto: cleanEmail,
+            service: `${serviceLabel} (${service})`,
+            message: cleanMsg,
+            _subject: `[RedlinePC] ${serviceLabel} - ${cleanName}`,
+            _gotcha: gotcha,
+          }),
+        });
+
+        if (!res.ok) {
           throw new Error(`HTTP ${res.status}`);
         }
       };
